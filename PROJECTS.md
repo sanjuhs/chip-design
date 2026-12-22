@@ -48,6 +48,8 @@ The [W13 tensors and tokenizer](https://github.com/sanjuhs/tiny-stories-silicon/
 
 `bash simulate.sh w14` lets the later core choose and feed back its own tokens. The first six attention outputs and all 4,096 initial scores matched software. The RTL produced the 17 bytes “Once upon a time,” through Wishbone.
 
+`bash simulate.sh tiled-story` puts the three designs in the story loop. Each computed 7,333,504 rows across all 17 learned matrices. The host feeds the hardware sums forward, manages the recurrent state and samples the next token. See [why the story and the packing experiment round weights differently](https://github.com/sanjuhs/tiny-stories-silicon/blob/main/sim/FABRICS.md).
+
 ### Did tiling save wire?
 
 [The routing reports](https://github.com/sanjuhs/tiny-stories-silicon/tree/main/physical) show that the first tiled layout used 1.53% more total wire than baseline. V2 alternated memory banks and changed their geometry and spacing. Wire length fell from 2.59 m to 1.67 m inside the same die outline. All three variants missed setup in some timing corners.

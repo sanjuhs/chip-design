@@ -1,6 +1,6 @@
 # Chip design experiments
 
-How much of a language model can fit once the weights, recurrent state and arithmetic all compete for space? Two useful places to start are the [W13 story replay](https://github.com/sanjuhs/tiny-stories-silicon) and the [W14 placement results](lab/campaign/). The first shows how simulated hardware chose each token. The second shows why a design that produced the right scores still failed to fit.
+How much of a language model can fit once the weights, recurrent state and arithmetic all compete for space? Two useful places to start are the [W13 story replay](https://github.com/sanjuhs/tiny-stories-silicon) and the [W14 placement results](lab/campaign/). The first shows how simulated hardware scored the options before the host sampled a token. The second shows why a design that produced the right scores still failed to fit.
 
 **What you can run here.** The lab includes two RTL simulations and five offline analyses. Each linked folder gives the command and the scope of its checks. Training results, circuit areas and accelerator timings are archived measurements. The scripts check calculations from selected records. They do not rerun the original campaigns.
 

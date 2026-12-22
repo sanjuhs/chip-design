@@ -4,16 +4,16 @@ I wanted to know whether a language model could tell a story with its weights, w
 
 This is the public lab for those experiments. **[TinyStories Silicon](https://github.com/sanjuhs/tiny-stories-silicon)** is the runnable result. Give W13 a prompt and watch simulated hardware score the next token. This repository keeps the comparisons, smaller circuits and failures that led there.
 
-[Experiment index](EXPERIMENT-INDEX.md) · [Ten related projects](PROJECTS.md) · [Download the illustrated portfolio](https://raw.githubusercontent.com/sanjuhs/chip-design/main/portfolio.html)
+[Experiment index](EXPERIMENT-INDEX.md) · [Ten related projects](PROJECTS.md) · [Open the illustrated portfolio](https://sanjuhs.github.io/chip-design/)
 
-Save [portfolio.html](portfolio.html) and open it locally to step through the story. The charts and all 174 sampling decisions are embedded. Project links open the corresponding source on GitHub.
+Save [the HTML file](docs/index.html) and open it locally to step through the story. The charts and all 174 sampling decisions are embedded. Project links open the corresponding source on GitHub.
 
 ## Start with the storyteller
 
 | Question | Where to look | What the evidence covers |
 |---|---|---|
 | Can I change the prompt? | [W13 story instructions](https://github.com/sanjuhs/tiny-stories-silicon#reproduce-the-story-from-a-fresh-clone) and [weights](https://github.com/sanjuhs/tiny-stories-silicon/tree/main/weights/w13) | The host runs eight recurrent passes. A Verilated vocabulary head returns all 4,096 scores per request. The Chip story matched all 770,048 reference scores on both simulated UART and AXI4-Lite. |
-| Does tiling work? | [Baseline, tiled and V2 RTL](https://github.com/sanjuhs/tiny-stories-silicon/tree/main/rtl) and [trained matrix bench](https://github.com/sanjuhs/tiny-stories-silicon/blob/main/sim/FABRICS.md) | All three fabrics matched 8,704 rows each. Their controllers are scheduling prototypes. The testbench supplies the trained matrix addresses and vectors. |
+| Does tiling work? | [Baseline, tiled and V2 RTL](https://github.com/sanjuhs/tiny-stories-silicon/tree/main/rtl) and [trained matrix bench](https://github.com/sanjuhs/tiny-stories-silicon/blob/main/sim/FABRICS.md) | Run `bash simulate.sh tiled-story` to generate the complete story with all 17 learned matrices. The three designs agreed on 7,333,504 rows each. The host schedules the work and updates state. The ASIC controllers remain prototypes. |
 | Can the RTL select its own next token? | [W14 trained simulation](https://github.com/sanjuhs/tiny-stories-silicon/tree/main/w14) | A different six-pass model emitted `Once upon a time,` through Wishbone. Six intermediate vectors and the first 4,096 scores matched software. Subsequent checks cover output bytes. |
 | Would it fit and meet timing? | [Three physical studies](https://github.com/sanjuhs/tiny-stories-silicon/tree/main/physical) | V2 reduced routed wire by 35.63% and reported design area by 14.69% at the same die outline. All designs missed setup in some timing corners. |
 
