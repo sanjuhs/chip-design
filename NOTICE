@@ -1,0 +1,7 @@
+Chip Design
+Copyright Sanjay Prasad H S
+
+The Apache License 2.0 applies to original material in this repository.
+Each linked project, dataset, tool and third-party component retains its own terms.
+The CF_SRAM_1024x32 physical views belong to ChipFoundry and its licensors
+and are referenced upstream. No vendor memory library is bundled.

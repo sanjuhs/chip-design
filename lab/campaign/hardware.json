@@ -1,0 +1,70 @@
+{
+  "w8_wishbone": {
+    "verified_bytes": 639,
+    "frames": 151,
+    "reference_residuals": true,
+    "rom_banks": 80,
+    "physical_rom_bits": 10485760,
+    "sram_bits": 524288
+  },
+  "w14_frozen": {
+    "rom_banks": 99,
+    "sram_banks": 7,
+    "bank_bytes": 16384,
+    "programmed_bytes": 1571820,
+    "block_state_bits": [
+      5,
+      5,
+      5,
+      5,
+      6,
+      6
+    ],
+    "checked_bos_attention_residuals": 6,
+    "checked_bos_logits": 4096,
+    "reference_residuals": false,
+    "cold_start_to_last_byte": 4640400,
+    "first_token_stage_clocks": {
+      "embedding": 227704,
+      "attention": 3873416,
+      "ffn": 458547,
+      "head": 74702,
+      "other": 6034
+    },
+    "warm_intervals_clocks": [
+      4634949,
+      4625326,
+      4624025,
+      4620173,
+      4623104,
+      4621586,
+      4621070,
+      4620822,
+      4619787,
+      4619763,
+      4619333,
+      4619492,
+      4618496,
+      4618330,
+      4620328,
+      4619662,
+      4620698,
+      4621406,
+      4623951,
+      4621993
+    ],
+    "frequency_qualified": false,
+    "first_map": {
+      "cells": 461229,
+      "logic_mm2": 3.625621,
+      "legal_rows_mm2": 1.9761353,
+      "placement_passed": false
+    },
+    "revised_map": {
+      "cells": 422010,
+      "logic_mm2": 4.1270256,
+      "target_mhz": 25,
+      "placement_passed": false
+    }
+  }
+}

@@ -1,0 +1,10 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+*.lef
+*.lib
+*.gds
+*.spice
+*.log
+.env*
